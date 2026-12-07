@@ -1,2 +1,5 @@
 node_modules/
+**/04_作業部屋/*
+!**/04_作業部屋/.gitkeep
+__pycache__/
 .DS_Store
