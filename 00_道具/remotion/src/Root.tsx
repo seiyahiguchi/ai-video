@@ -9,8 +9,8 @@ export const RemotionRoot: React.FC = () => {
       component={TestVideo}
       durationInFrames={150} // 30fps × 5秒 = 150フレーム
       fps={30}
-      width={720}
-      height={1280}
+      width={1080}
+      height={1920}
     />
   );
 };

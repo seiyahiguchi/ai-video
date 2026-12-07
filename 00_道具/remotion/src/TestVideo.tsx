@@ -41,7 +41,7 @@ export const TestVideo: React.FC = () => {
     extrapolateRight: "clamp",
   });
   // 少し下からふわっと浮かび上がる
-  const translateY = interpolate(frame, [0, 60], [30, 0], {
+  const translateY = interpolate(frame, [0, 60], [45, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -58,7 +58,7 @@ export const TestVideo: React.FC = () => {
         style={{
           color: "white",
           fontFamily: `${FONT_FAMILY}, sans-serif`,
-          fontSize: 64,
+          fontSize: 96,
           opacity,
           transform: `translateY(${translateY}px)`,
         }}

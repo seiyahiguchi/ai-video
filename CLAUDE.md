@@ -20,7 +20,16 @@
   - `pip install --break-system-packages -q "faster-whisper==1.2.1" "av<16"`
   - `cd 00_道具/remotion && npm ci`
   - av は 16 以上だと faster-whisper 1.2.1 でエラーになるので 16 未満にする
-- 確認コマンド：`ffmpeg -version` / `cd 00_道具/remotion && npx remotion --version` / `fc-list :lang=ja` / `python3 -c "import faster_whisper"`
+- 作業の前の確認（4つとも答えが出ればOK。出なければ上の2行を実行して入れ直す）
+  - ffmpeg：`ffmpeg -version`
+  - Remotion：`cd 00_道具/remotion && npx remotion versions`
+  - 日本語フォント：`fc-list :lang=ja`（IPAゴシックが出る）
+  - 文字起こし：`python3 -c "import faster_whisper"`
+- リールの基本サイズは 1080×1920・30fps。テスト動画 `00_道具/remotion/out/test.mp4` もこのサイズ（2026-12-07 作成）
+  - 作り方の見本：`00_道具/remotion/src/Root.tsx`（サイズ・長さ）と `src/TestVideo.tsx`（背景・文字・ゆっくり現れる動き）
+  - 書き出し：`cd 00_道具/remotion && npm run render`
+  - 1080×1920 では文字の大きさ 96px 前後が見やすい（720×1280 の 64px と同じ見た目）
+- 旧メモ・確認コマンド：`ffmpeg -version` / `cd 00_道具/remotion && npx remotion --version` / `fc-list :lang=ja` / `python3 -c "import faster_whisper"`
 - ffmpeg … 最初から入っている（/usr/bin/ffmpeg）
 - Remotion … `00_道具/remotion/`（v4.0.548）
   - 書き出し：`cd 00_道具/remotion && npx remotion render <コンポジション名> <出力先.mp4> --codec=h264`
